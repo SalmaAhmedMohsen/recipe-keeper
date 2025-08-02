@@ -1,0 +1,9 @@
+.highlight{
+    background-color: rgba(230, 232, 235, 1) !important;
+    transition: background-color 0.5s ease;
+}
+
+.cardColor {
+    background-color: white;
+    transition: background-color 1s ease;
+}

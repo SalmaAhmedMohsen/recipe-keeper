@@ -1,0 +1,210 @@
+<div class="bg-light min-vh-100">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div>
+        <!-- Search Section -->
+        <div class="row d-flex align-items-center mt-4">
+          <div class="col-md-3">
+            <h2 class="fw-bold">Recipe Keeper</h2>
+          </div>
+          <div class="col-md-9">
+            <input
+              type="text"
+              class="form-control"
+              id="searchRecipe"
+              placeholder="Search by recipe name..."
+              [(ngModel)]="searchTerm"
+            />
+          </div>
+        </div>
+        <hr />
+        <!-- Write Recipe Details -->
+        <h3 class="fw-bold my-4 text-center">Add New Recipe</h3>
+        <div>
+          <div class="row mb-3 align-items-center">
+            <label class="col-md-2" for="recipeName">Recipe Name:</label>
+            <div class="col-md-10">
+              <input
+                type="text"
+                class="form-control"
+                id="recipeName"
+                placeholder="e.g. sushi"
+                [(ngModel)]="recipeName"
+              />
+            </div>
+          </div>
+          <div class="row mb-3 align-items-center">
+            <label class="col-md-2" for="author">Author:</label>
+            <div class="col-md-10">
+              <input
+                type="text"
+                class="form-control"
+                id="author"
+                placeholder="e.g. Salma"
+                [(ngModel)]="author"
+              />
+            </div>
+          </div>
+          <div class="row mb-3 align-items-center">
+            <label class="col-md-2" for="ingredients">Ingredients:</label>
+            <div class="col-md-10">
+              <input
+                type="text"
+                class="form-control"
+                id="ingredients"
+                placeholder="e.g. rice, shrimp, salmon"
+                [(ngModel)]="ingredients"
+              />
+            </div>
+          </div>
+          <div class="row mb-3 align-items-center">
+            <label class="col-md-2" for="cookTime">Cook Time:</label>
+            <div class="col-md-10">
+              <input
+                type="text"
+                class="form-control"
+                id="cookTime"
+                placeholder="0"
+                [(ngModel)]="cookTime"
+              />
+            </div>
+          </div>
+          <div class="row mb-3 align-items-center">
+            <label class="col-md-2" for="instructions">Instructions:</label>
+            <div class="col-md-10">
+              <input
+                type="text"
+                class="form-control"
+                id="instructions"
+                placeholder="e.g. boil rice, cut currots..."
+                [(ngModel)]="instructions"
+              />
+            </div>
+          </div>
+        </div>
+        <!-- Add and Cancel Buttons -->
+        <div class="d-flex justify-content-center gap-2 mt-4 mb-4">
+          <button class="btn btn-success w-50" (click)="addRecipe()">
+            Add Recipe
+          </button>
+          <button class="btn btn-danger w-50" (click)="emptyAllFields()">
+            Cancel
+          </button>
+        </div>
+        <hr />
+
+        <!-- Added Recipes -->
+        <div
+          #recipeCard
+          *ngFor="let recipe of recipes | search : searchTerm; let i = index"
+          class="bg-light border border-1 rounded p-3 mb-1 bg-white"
+        >
+          <div *ngIf="editingIndex !== i">
+            <p><span class="fw-bold">Recipe Name: </span>{{ recipe.name }}</p>
+            <p><span class="fw-bold">Author Name: </span>{{ recipe.author }}</p>
+            <p>
+              <span class="fw-bold">Ingredients: </span>{{ recipe.ingredients }}
+            </p>
+            <p><span class="fw-bold">Cook Time: </span>{{ recipe.cookTime }}</p>
+            <p>
+              <span class="fw-bold">Instructions: </span
+              >{{ recipe.instructions }}
+            </p>
+          </div>
+
+          <!-- Edit Fileds -->
+          <div *ngIf="editingIndex == i">
+            <div class="row mb-2">
+              <div class="col-md-2">
+                <label class="fw-bold col-form-label">Recipe Name: </label>
+              </div>
+              <div class="col-md-10">
+                <input
+                  type="text"
+                  class="form-control"
+                  [(ngModel)]="recipe.name"
+                />
+              </div>
+            </div>
+            <div class="row mb-2">
+              <div class="col-md-2">
+                <label class="fw-bold col-form-label">Author Name: </label>
+              </div>
+              <div class="col-md-10">
+                <input
+                  type="text"
+                  class="form-control"
+                  [(ngModel)]="recipe.author"
+                />
+              </div>
+            </div>
+            <div class="row mb-2">
+              <div class="col-md-2">
+                <label class="fw-bold col-form-label">Ingredients: </label>
+              </div>
+              <div class="col-md-10">
+                <input
+                  type="text"
+                  class="form-control"
+                  [(ngModel)]="recipe.ingredients"
+                />
+              </div>
+            </div>
+            <div class="row mb-2">
+              <div class="col-md-2">
+                <label class="fw-bold col-form-label">Cook Time: </label>
+              </div>
+              <div class="col-md-10">
+                <input
+                  type="text"
+                  class="form-control"
+                  [(ngModel)]="recipe.cookTime"
+                />
+              </div>
+            </div>
+            <div class="row mb-2">
+              <div class="col-md-2">
+                <label class="fw-bold col-form-label">Instructions: </label>
+              </div>
+              <div class="col-md-10">
+                <input
+                  type="text"
+                  class="form-control"
+                  [(ngModel)]="recipe.instructions"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Edit and Delete Buttons -->
+          <div class="container">
+            <div
+              *ngIf="editingIndex != i"
+              class="d-flex justify-content-center gap-2 mt-4"
+            >
+              <button
+                (click)="editRecipe(recipe)"
+                class="btn btn-outline-primary w-50"
+              >
+                Edit
+              </button>
+              <button
+                (click)="deleteRecipe(recipe)"
+                class="btn btn-outline-danger w-50"
+              >
+                Delete
+              </button>
+            </div>
+            <button
+              *ngIf="editingIndex == i"
+              (click)="saveRecipe()"
+              class="btn btn-outline-primary w-100 mt-3"
+            >
+              Save
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
